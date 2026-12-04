@@ -1,47 +1,34 @@
-
+import type { Metadata } from "next";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
+
+export const metadata: Metadata = {
+  title: "Shop All Products | ShipYard",
+  description:
+    "Explore the ShipYard collection of footwear, accessories, electronics, and lifestyle essentials.",
+};
 
 export default function Home() {
   return (
     <main>
       <section className="hero">
-        <p className="hero-label">
-          YOUR EVERYDAY ESSENTIALS
+        <p className="section-label">WELCOME TO SHIPYARD</p>
+
+        <h1>Everyday essentials, made better.</h1>
+
+        <p>
+          Discover thoughtfully selected products for your everyday life.
         </p>
-
-        <h1>
-          Find your next
-          <br />
-          <span>favourite thing.</span>
-        </h1>
-
-        <p className="hero-description">
-          Discover products designed to make everyday
-          life a little better.
-        </p>
-
-        <a href="#products" className="hero-button">
-          Explore products ↓
-        </a>
       </section>
 
-      <section
-        className="catalog-section"
-        id="products"
-      >
+      <section className="products-section" id="products">
         <div className="section-heading">
           <div>
-            <p className="section-label">
-              THE COLLECTION
-            </p>
-
-            <h2>Our products</h2>
+            <p className="section-label">OUR COLLECTION</p>
+            <h2>Explore Products</h2>
           </div>
 
-          <p className="product-count">
-            {products.length} products
-          </p>
+          <p>{products.length} products available</p>
         </div>
 
         <div className="product-grid">

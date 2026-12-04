@@ -1,27 +1,29 @@
-
 import Link from "next/link";
+import Image from "next/image";
 import type { Product } from "../data/products";
 
 type ProductCardProps = {
   product: Product;
 };
 
-export default function ProductCard({
-  product,
-}: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.id}`}
       className="product-card"
     >
       <div className="product-image">
-        <span>{product.image}</span>
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={600}
+          height={450}
+          className="product-photo"
+        />
       </div>
 
       <div className="product-info">
-        <p className="product-category">
-          {product.category}
-        </p>
+        <p className="product-category">{product.category}</p>
 
         <h2>{product.name}</h2>
 

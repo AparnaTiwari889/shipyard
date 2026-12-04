@@ -1,16 +1,7 @@
 
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  getProduct,
-  products,
-} from "../../data/products";
-
-type ProductPageProps = {
-  params: Promise<{
-    id: string;
-  }>;
-};
+import Link from "next/link";
+import { products, getProduct } from "@/app/data/products";
 
 export function generateStaticParams() {
   return products.map((product) => ({
@@ -18,11 +9,12 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ProductDetails({
+export default async function ProductPage({
   params,
-}: ProductPageProps) {
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
-
   const product = getProduct(id);
 
   if (!product) {
@@ -30,55 +22,22 @@ export default async function ProductDetails({
   }
 
   return (
-    <main className="detail-page">
+    <main className="container">
       <Link href="/" className="back-link">
-        ← Back to all products
+        ← Back to catalog
       </Link>
 
-      <section className="detail-card">
-        <div className="detail-image">
-          <span>{product.image}</span>
+      <section className="product-detail">
+        <div>
+          <div className="product-art">
+            {product.name}
+          </div>
         </div>
 
-        <div className="detail-info">
-          <p className="product-category">
-            {product.category}
-          </p>
-
+        <div>
           <h1>{product.name}</h1>
-
-          <p className="detail-description">
-            {product.description}
-          </p>
-
-          <p className="detail-price">
-            ₹{product.price.toLocaleString("en-IN")}
-          </p>
-
-          <p className="stock-status">
-            {product.inStock
-              ? "✓ In stock"
-              : "Currently unavailable"}
-          </p>
-
-          <h2 className="features-heading">
-            Product features
-          </h2>
-
-          <ul className="features-list">
-            {product.features.map((feature) => (
-              <li key={feature}>
-                {feature}
-              </li>
-            ))}
-          </ul>
-
-          <Link
-            href="/"
-            className="detail-button"
-          >
-            Continue shopping
-          </Link>
+          <p>{product.description}</p>
+          <h2>{product.price}</h2>
         </div>
       </section>
     </main>
