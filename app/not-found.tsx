@@ -3,19 +3,21 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="not-found">
-      <p className="not-found-code">404</p>
+    <main className="container">
+      <div className="notfound">
+        <h1 className="notfound-title">
+          Product not found
+        </h1>
 
-      <h1>Product not found</h1>
+        <p className="notfound-sub">
+          We could not find that item.
+          It may have sold out or moved.
+        </p>
 
-      <p>
-        Sorry, we couldn't find the product
-        you're looking for.
-      </p>
-
-      <Link href="/" className="detail-button">
-        Return to homepage
-      </Link>
+        <Link href="/" className="back-link">
+          ← Back to catalog
+        </Link>
+      </div>
     </main>
   );
 }

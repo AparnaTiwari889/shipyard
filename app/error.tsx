@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useEffect } from "react";
+
 export default function Error({
   error,
   reset,
@@ -8,38 +10,27 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    console.error("ShipYard error:", error);
+  }, [error]);
+
   return (
-    <main
-      style={{
-        minHeight: "70vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "40px",
-        textAlign: "center",
-      }}
-    >
-      <h1>Oops! Something went wrong.</h1>
+    <main className="container">
+      <section className="error-state" role="alert">
+        <h1>Oops! Something went wrong.</h1>
 
-      <p>
-        We couldn't load this page. Please try again.
-      </p>
+        <p>
+          We could not load this page.
+          Please try again.
+        </p>
 
-      <button
-        onClick={() => reset()}
-        style={{
-          padding: "12px 24px",
-          background: "#2563eb",
-          color: "white",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-          marginTop: "16px",
-        }}
-      >
-        Try Again
-      </button>
+        <button
+          className="retry-button"
+          onClick={() => reset()}
+        >
+          Try Again
+        </button>
+      </section>
     </main>
   );
 }
