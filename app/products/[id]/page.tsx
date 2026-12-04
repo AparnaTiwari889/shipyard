@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { products, getProduct } from "@/app/data/products";
@@ -11,9 +12,10 @@ export function generateStaticParams() {
 export default async function ProductPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const product = getProduct(params.id);
+  const { id } = await params;
+  const product = getProduct(id);
 
   if (!product) {
     notFound();
@@ -28,7 +30,7 @@ export default async function ProductPage({
       <section className="product-detail">
         <div>
           <div className="product-art">
-            {product.emoji}
+            {product.name}
           </div>
         </div>
 
